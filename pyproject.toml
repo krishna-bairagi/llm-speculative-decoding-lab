@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-speculative-decoding-lab"
+version = "0.1.0"
+description = "Lossless LLM speculative decoding, tree verification (Medusa/EAGLE/SpecInfer), prefix-sharing paged KV-cache rollback, and speedup benchmarking."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Krishna Bairagi", email = "krishnabairagi2001@gmail.com" },
+]
+requires-python = ">=3.10"
+keywords = [
+    "llm",
+    "speculative-decoding",
+    "inference-optimization",
+    "kv-cache",
+    "medusa",
+    "eagle",
+    "specinfer",
+    "pytorch",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+torch = ["torch>=2.1"]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+specdecode-bench = "specdecode.benchmark:main"
+
+[tool.setuptools.packages.find]
+include = ["specdecode*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -W error"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "W"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
